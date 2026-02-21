@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repcheck"
+version = "0.1.0"
+description = "Watch authentication bot for Twitter/X and Reddit using vision + flaw database"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "TBD"}
+authors = [{name = "kapella-hub"}]
+dependencies = [
+  "openai>=1.40.0",
+  "pydantic>=2.7.0",
+  "python-dotenv>=1.0.1",
+  "Pillow>=10.4.0",
+  "tweepy>=4.14.0",
+  "praw>=7.8.1",
+  "stripe>=9.12.0",
+  "reportlab>=4.2.0",
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+repcheck = "repcheck.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
