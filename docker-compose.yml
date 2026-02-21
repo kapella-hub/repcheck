@@ -1,0 +1,54 @@
+services:
+  repcheck-bot:
+    build:
+      context: .
+      target: prod
+    image: repcheck:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # App
+      REPCHECK_ENV: ${REPCHECK_ENV:-dev}
+      # Optional: point to services for future use
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://repcheck:repcheck@postgres:5432/repcheck
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - repcheck-data:/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: repcheck
+      POSTGRES_USER: repcheck
+      POSTGRES_PASSWORD: repcheck
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repcheck -d repcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  repcheck-data:
+  redis-data:
+  postgres-data:

@@ -1,0 +1,15 @@
+.git
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.ruff_cache
+.venv
+venv
+.env
+.env.*
+backups
+*.dump
+*.sqlite
+.DS_Store

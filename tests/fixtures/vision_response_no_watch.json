@@ -1,0 +1,14 @@
+{
+  "watch_count": 0,
+  "suspected_brand": "",
+  "suspected_model": "",
+  "suspected_reference": "",
+  "confidence_brand_model": 0.0,
+  "observations": {"dial": [], "hands": [], "markers": [], "date": [], "bezel": [], "rehaut": [], "case": [], "crown": [], "bracelet": [], "clasp": [], "engraving_serial": [], "movement": [], "packaging_papers": []},
+  "red_flags": [],
+  "green_flags": [],
+  "image_quality": {"lighting": "poor", "focus": "blurry", "angle": "unknown", "occlusions": ["glare"], "notes": "No recognizable watch in frame."},
+  "missing_views": ["straight-on dial"],
+  "model_notes": "",
+  "pass_confidence": 0.1
+}

@@ -1,0 +1,32 @@
+# Fly.io app config for RepCheck
+# https://fly.io/docs/reference/configuration/
+
+app = "repcheck"
+primary_region = "sea"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  REPCHECK_ENV = "prod"
+  # Set secrets via `fly secrets set ...`
+  # OPENAI_API_KEY, X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET, ...
+
+[processes]
+  bot = "repcheck bot twitter --poll-interval 20 --state-path /data/.repcheck-twitter-state.json"
+
+[mounts]
+  source = "repcheck_data"
+  destination = "/data"
+
+[checks]
+  [checks.health]
+    type = "script"
+    interval = "30s"
+    timeout = "10s"
+    command = ["repcheck", "config", "doctor"]
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
